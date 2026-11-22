@@ -76,62 +76,62 @@ select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:2px 
 <header>
   <div class="ttl"><h1>かたっぽてぶくろふしぎなかんばん</h1><p>まちの「気になる」をコレクションするアプリ</p></div>
   <button class="ib" id="bHelp" type="button" aria-label="使い方">？</button>
-  <button class="ib" id="bSet" type="button" aria-label="せってい">⚙</button>
+  <button class="ib" id="bSet" type="button" aria-label="設定">⚙</button>
 </header>
 <main>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty">まだ何もないよ。<br>まちで「気になる」ものを見つけたら、<br>下のボタンで撮ってみよう！</p>
+  <p class="empty" id="empty">まだ記録がありません。<br>下のボタンから写真を追加できます。</p>
 </main>
-<button class="btn p fab" id="bAdd" type="button">📷 みつけた！</button>
+<button class="btn p fab" id="bAdd" type="button">📷 記録を追加</button>
 
-<div class="ov" id="mAdd"><div class="sheet" role="dialog" aria-modal="true" aria-label="みつけたものを記録">
-  <h2>みつけたものを記録</h2>
-  <div class="row"><button class="btn" id="bCam" type="button">📷 カメラでとる</button><button class="btn" id="bPic" type="button">🖼 写真をえらぶ</button></div>
+<div class="ov" id="mAdd"><div class="sheet" role="dialog" aria-modal="true" aria-label="記録を追加">
+  <h2>記録を追加</h2>
+  <div class="row"><button class="btn" id="bCam" type="button">📷 カメラで撮影</button><button class="btn" id="bPic" type="button">🖼 写真を選択</button></div>
   <input type="file" accept="image/*" capture="environment" id="fCam" hidden>
   <input type="file" accept="image/*" id="fPic" hidden>
-  <img id="pv" class="pv" alt="えらんだ写真" hidden>
+  <img id="pv" class="pv" alt="選択した写真" hidden>
   <label>カテゴリ（必須）<select id="fCat"></select></label>
-  <label>メモ（なくてもOK）<textarea id="fMemo" rows="3" maxlength="500" placeholder="どこで？どんな感じ？"></textarea></label>
+  <label>メモ（任意）<textarea id="fMemo" rows="3" maxlength="500" placeholder="場所や気づいたことなど"></textarea></label>
   <p class="msg" id="aMsg" role="alert"></p>
-  <div class="row"><button class="btn" type="button" data-close>やめる</button><button class="btn p" id="bSave" type="button">保存する</button></div>
+  <div class="row"><button class="btn" type="button" data-close>キャンセル</button><button class="btn p" id="bSave" type="button">保存する</button></div>
 </div></div>
 
-<div class="ov" id="mDet"><div class="sheet" role="dialog" aria-modal="true" aria-label="くわしく見る">
+<div class="ov" id="mDet"><div class="sheet" role="dialog" aria-modal="true" aria-label="詳細">
   <img id="dImg" class="pv" alt="">
   <p><b id="dCat"></b></p><p id="dMemo"></p><p class="sub" id="dDate"></p>
-  <div class="row"><button class="btn" type="button" data-close>とじる</button><button class="btn d" id="bDel" type="button">🗑 削除する</button></div>
+  <div class="row"><button class="btn" type="button" data-close>閉じる</button><button class="btn d" id="bDel" type="button">🗑 削除する</button></div>
 </div></div>
 
-<div class="ov" id="mSet"><div class="sheet" role="dialog" aria-modal="true" aria-label="せってい">
-  <h2>せってい</h2>
+<div class="ov" id="mSet"><div class="sheet" role="dialog" aria-modal="true" aria-label="設定">
+  <h2>設定</h2>
   <p><b id="pinSt"></b></p>
-  <p class="sub">パスコードをかけると、アプリを開くときや戻ってきたときに数字の入力が必要になります。</p>
+  <p class="sub">パスコードを設定すると、アプリの起動時や復帰時に数字の入力が必要になります。</p>
   <div class="row"><button class="btn p" id="pinOn" type="button">パスコードを設定する</button><button class="btn" id="pinCh" type="button">変更する</button><button class="btn d" id="pinOff" type="button">解除する</button></div>
-  <div class="row"><button class="btn" type="button" data-close>とじる</button></div>
+  <div class="row"><button class="btn" type="button" data-close>閉じる</button></div>
 </div></div>
 
 <div class="ov" id="mHelp"><div class="sheet help" role="dialog" aria-modal="true" aria-label="使い方">
   <h2>使い方</h2>
   <ol>
-    <li>「📷 みつけた！」をタップして、写真をとる（または えらぶ）。</li>
-    <li>カテゴリをえらんで、メモを書いて「保存する」。日時は自動で残ります。</li>
-    <li>一覧の写真をタップすると大きく見られます。いらないものは削除できます。</li>
-    <li>上のボタンで、カテゴリごとに絞り込めます。</li>
-    <li>⚙ から、他の人に見られないようにパスコードをかけられます。</li>
+    <li>「📷 記録を追加」をタップし、写真を撮影または選択します。</li>
+    <li>カテゴリを選び、必要に応じてメモを入力して「保存する」を押します。日時は自動で記録されます。</li>
+    <li>一覧の写真をタップすると、拡大して確認できます。不要な記録は削除できます。</li>
+    <li>上部のボタンで、カテゴリごとに絞り込めます。</li>
+    <li>⚙ から、パスコードロックを設定できます。</li>
   </ol>
-  <p><b>🔒 安心してください</b><br>写真やメモはインターネットに送られず、この端末の中だけに保存されます。ただし、ブラウザの閲覧データを消すと図鑑も消えることがあります。</p>
-  <div class="row"><button class="btn p" type="button" data-close>とじる</button></div>
+  <p><b>🔒 データの保存について</b><br>写真やメモはインターネットに送信されず、この端末の中だけに保存されます。ただし、ブラウザの閲覧データを削除すると、保存内容も消える場合があります。</p>
+  <div class="row"><button class="btn p" type="button" data-close>閉じる</button></div>
 </div></div>
 
 <div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="パスコード入力">
   <h2 id="lkT"></h2><div class="dots" id="lkD" aria-hidden="true"></div><p class="msg" id="lkM" role="alert"></p>
   <div class="pad" id="pad"></div>
-  <button class="btn" id="lkC" type="button">やめる</button>
+  <button class="btn" id="lkC" type="button">キャンセル</button>
 </div>
 
 <div class="inst" id="inst" role="region" aria-label="ホーム画面に追加">
-  <p id="instT">📲 ホーム画面に追加して、アプリとして使う</p>
+  <p id="instT">📲 ホーム画面に追加すると、アプリとして使えます</p>
   <div class="row"><button class="btn" id="instX" type="button">あとで</button><button class="btn p" id="instOk" type="button">追加する</button></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -166,7 +166,7 @@ function render(){
   var g=$('grid'),e=$('empty'),ch=$('chips');if(!g||!e||!ch)return;
   try{
     ch.innerHTML='';
-    ['all'].concat(CATS).forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c==='all'?'ぜんぶ':c;b.setAttribute('aria-pressed',String(filter===c));b.addEventListener('click',function(){filter=c;render()});ch.appendChild(b)});
+    ['all'].concat(CATS).forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c==='all'?'すべて':c;b.setAttribute('aria-pressed',String(filter===c));b.addEventListener('click',function(){filter=c;render()});ch.appendChild(b)});
     g.innerHTML='';
     var list=items.filter(function(it){return filter==='all'||it.cat===filter});
     list.forEach(function(it){
@@ -176,7 +176,7 @@ function render(){
       d.appendChild(t);d.appendChild(document.createTextNode(fmt(it.ts)));
       b.appendChild(im);b.appendChild(d);b.addEventListener('click',function(){openDet(it)});g.appendChild(b)});
     e.hidden=list.length>0;
-    e.innerHTML=items.length&&!list.length?'このカテゴリにはまだありません。':'まだ何もないよ。<br>まちで「気になる」ものを見つけたら、<br>下のボタンで撮ってみよう！';
+    e.innerHTML=items.length&&!list.length?'このカテゴリの記録はありません。':'まだ記録がありません。<br>下のボタンから写真を追加できます。';
   }catch(er){}
 }
 function show(id){var o=$(id);if(o)o.classList.add('on')}
@@ -188,13 +188,13 @@ function openDet(it){
 }
 function openAdd(){
   curImg='';$('pv').hidden=true;$('fMemo').value='';$('aMsg').textContent='';
-  var s=$('fCat');s.innerHTML='<option value="">えらんでね</option>'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('');
+  var s=$('fCat');s.innerHTML='<option value="">選択してください</option>'+CATS.map(function(c){return '<option>'+c+'</option>'}).join('');
   show('mAdd');
 }
 function pick(e){
   var f=e.target.files&&e.target.files[0];if(!f)return;
-  $('aMsg').textContent='';toast('写真を準備中…');
-  resize(f).then(function(d){curImg=d;$('pv').src=d;$('pv').hidden=false;toast('写真をセットしたよ')}).catch(function(){$('aMsg').textContent='写真をよみこめませんでした。別の写真でためしてね。'});
+  $('aMsg').textContent='';toast('写真を読み込み中…');
+  resize(f).then(function(d){curImg=d;$('pv').src=d;$('pv').hidden=false;toast('写真を読み込みました')}).catch(function(){$('aMsg').textContent='写真を読み込めませんでした。別の写真をお試しください。'});
   e.target.value='';
 }
 on('bAdd','click',openAdd);
@@ -203,14 +203,14 @@ on('bPic','click',function(){var f=$('fPic');if(f)f.click()});
 on('fCam','change',pick);on('fPic','change',pick);
 on('bSave','click',function(){
   var m=$('aMsg');
-  if(!curImg){m.textContent='⚠ 写真をえらんでね';return}
-  if(!$('fCat').value){m.textContent='⚠ カテゴリをえらんでね';return}
-  put({photo:curImg,cat:$('fCat').value,memo:$('fMemo').value.trim(),ts:Date.now()}).then(refresh).then(function(){hide('mAdd');toast('✨ 図鑑に追加したよ！')});
+  if(!curImg){m.textContent='⚠ 写真を選択してください';return}
+  if(!$('fCat').value){m.textContent='⚠ カテゴリを選択してください';return}
+  put({photo:curImg,cat:$('fCat').value,memo:$('fMemo').value.trim(),ts:Date.now()}).then(refresh).then(function(){hide('mAdd');toast('記録を追加しました')});
 });
 on('bDel','click',function(){
   var b=$('bDel');if(!cur)return;
-  if(!b.dataset.ask){b.dataset.ask='1';b.textContent='⚠ もう一度おすと削除';return}
-  del(cur.id).then(refresh).then(function(){hide('mDet');toast('削除したよ')});
+  if(!b.dataset.ask){b.dataset.ask='1';b.textContent='⚠ もう一度押すと削除します';return}
+  del(cur.id).then(refresh).then(function(){hide('mDet');toast('削除しました')});
 });
 on('bHelp','click',function(){show('mHelp')});
 on('bSet','click',function(){refreshSet();show('mSet')});
@@ -220,7 +220,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')document.que
 
 /* ---- パスコード ---- */
 var pad={m:'',b:'',f:''};
-var TT={unlock:'パスコードをいれてね','verify-off':'いまのパスコードをいれてね','verify-change':'いまのパスコードをいれてね',set1:'あたらしいパスコード（4けた）',set2:'もう一度、同じ数字をいれてね'};
+var TT={unlock:'パスコードを入力してください','verify-off':'現在のパスコードを入力してください','verify-change':'現在のパスコードを入力してください',set1:'新しいパスコード（4桁）を入力してください',set2:'確認のため、もう一度入力してください'};
 function dots(){var d=$('lkD');if(d)d.textContent=('●'.repeat(pad.b.length)+'○'.repeat(4-pad.b.length)).split('').join(' ')}
 function openPad(m,f){pad.m=m;pad.b='';pad.f=f||'';$('lkT').textContent=TT[m];$('lkM').textContent='';$('lkC').style.display=m==='unlock'?'none':'';dots();show('lock')}
 function bad(msg){pad.b='';dots();$('lkM').textContent='⚠ '+msg;var d=$('lkD');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
@@ -228,21 +228,21 @@ function press(d){if(pad.b.length>=4)return;pad.b+=d;dots();if(pad.b.length===4)
 function done(){
   var b=pad.b,m=pad.m;
   if(m==='unlock'||m==='verify-off'||m==='verify-change'){
-    if(hash(b)!==lget(K)){bad('ちがうみたい。もう一度！');return}
+    if(hash(b)!==lget(K)){bad('パスコードが違います。');return}
     if(m==='unlock')hide('lock');
-    else if(m==='verify-off'){ldel(K);hide('lock');refreshSet();toast('🔓 パスコードを解除したよ')}
+    else if(m==='verify-off'){ldel(K);hide('lock');refreshSet();toast('🔓 パスコードを解除しました')}
     else openPad('set1');
   }else if(m==='set1'){openPad('set2',b)}
   else if(m==='set2'){
-    if(b===pad.f){lset(K,hash(b));hide('lock');refreshSet();toast('🔒 パスコードを設定したよ')}
-    else{bad('ちがったよ。さいしょから！');setTimeout(function(){openPad('set1')},700)}
+    if(b===pad.f){lset(K,hash(b));hide('lock');refreshSet();toast('🔒 パスコードを設定しました')}
+    else{bad('パスコードが一致しません。最初からやり直してください。');setTimeout(function(){openPad('set1')},700)}
   }
 }
 (function(){var p=$('pad');if(!p)return;
   ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
     if(k===''){p.appendChild(document.createElement('span'));return}
     var b=document.createElement('button');b.type='button';b.textContent=k;
-    if(k==='⌫'){b.setAttribute('aria-label','ひとつ消す');b.addEventListener('click',function(){pad.b=pad.b.slice(0,-1);dots()})}
+    if(k==='⌫'){b.setAttribute('aria-label','1文字削除');b.addEventListener('click',function(){pad.b=pad.b.slice(0,-1);dots()})}
     else b.addEventListener('click',function(){press(k)});
     p.appendChild(b)})})();
 on('lkC','click',function(){hide('lock')});
@@ -268,7 +268,7 @@ window.addEventListener('appinstalled',closeInst);
 on('instX','click',closeInst);
 on('instOk','click',function(){
   if(dp){try{dp.prompt();dp.userChoice.then(closeInst).catch(closeInst)}catch(e){closeInst()}}
-  else{$('instT').textContent='📲 ブラウザの共有ボタン（またはメニュー）から「ホーム画面に追加」をえらんでね';$('instOk').hidden=true;$('instX').textContent='わかった'}
+  else{$('instT').textContent='📲 ブラウザの共有ボタン（またはメニュー）から「ホーム画面に追加」を選択してください';$('instOk').hidden=true;$('instX').textContent='閉じる'}
 });
 setTimeout(showInst,3000);
 
