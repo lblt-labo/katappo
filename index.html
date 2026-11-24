@@ -54,6 +54,7 @@ main{max-width:720px;margin:0 auto;padding:12px 12px 100px}
 .pv{width:100%;max-height:50vh;object-fit:contain;background:#eee;border-radius:10px;display:block;margin:8px 0}
 label{display:block;font-weight:bold;margin:10px 0}
 select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:2px solid var(--line);border-radius:10px;min-height:44px;background:#fff}
+textarea::placeholder{color:#767676;opacity:1}
 .msg{color:var(--danger);font-weight:bold;min-height:1.4em;margin:4px 0}
 .sub{color:var(--sub);font-size:.85rem}
 .help li{margin-bottom:6px}
@@ -92,7 +93,7 @@ select,textarea{display:block;width:100%;margin-top:4px;padding:10px;border:2px 
   <input type="file" accept="image/*" id="fPic" hidden>
   <img id="pv" class="pv" alt="選択した写真" hidden>
   <label>カテゴリ（必須）<select id="fCat"></select></label>
-  <label>メモ（任意）<textarea id="fMemo" rows="3" maxlength="500" placeholder="場所や気づいたことなど"></textarea></label>
+  <label>メモ（任意）<textarea id="fMemo" rows="3" maxlength="500" placeholder="例：〇〇駅前のガード下で見つけた、雨が降ると不思議な模様になる看板 など（任意）"></textarea></label>
   <p class="msg" id="aMsg" role="alert"></p>
   <div class="row"><button class="btn" type="button" data-close>キャンセル</button><button class="btn p" id="bSave" type="button">保存する</button></div>
 </div></div>
