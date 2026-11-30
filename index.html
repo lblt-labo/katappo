@@ -101,6 +101,7 @@ textarea::placeholder{color:#767676;opacity:1}
 <div class="ov" id="mDet"><div class="sheet" role="dialog" aria-modal="true" aria-label="詳細">
   <img id="dImg" class="pv" alt="">
   <p><b id="dCat"></b></p><p id="dMemo"></p><p class="sub" id="dDate"></p>
+  <div class="row"><button class="btn p" id="bShare" type="button">📤 カード画像を共有 / 保存</button></div>
   <div class="row"><button class="btn" type="button" data-close>閉じる</button><button class="btn d" id="bDel" type="button">🗑 削除する</button></div>
 </div></div>
 
@@ -118,6 +119,7 @@ textarea::placeholder{color:#767676;opacity:1}
     <li>「📷 記録を追加」をタップし、写真を撮影または選択します。</li>
     <li>カテゴリを選び、必要に応じてメモを入力して「保存する」を押します。日時は自動で記録されます。</li>
     <li>一覧の写真をタップすると、拡大して確認できます。不要な記録は削除できます。</li>
+    <li>詳細画面の「カード画像を共有 / 保存」から、図鑑カード風の画像を作成して共有または保存できます。</li>
     <li>上部のボタンで、カテゴリごとに絞り込めます。</li>
     <li>⚙ から、パスコードロックを設定できます。</li>
   </ol>
@@ -218,6 +220,88 @@ on('bSet','click',function(){refreshSet();show('mSet')});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){var o=b.closest('.ov');if(o)o.classList.remove('on')})});
 document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('on')})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(function(o){o.classList.remove('on')})});
+
+/* ---- 図鑑カード画像の書き出し・共有 ---- */
+var FONT='-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
+function wrapText(x,t,w,max){
+  var out=[],ln='',cs=Array.from(t);
+  for(var i=0;i<cs.length;i++){
+    var c=cs[i];
+    if(c==='\n'){out.push(ln);ln='';continue}
+    if(c==='\r')continue;
+    if(x.measureText(ln+c).width>w&&ln){out.push(ln);ln=c}else ln+=c;
+  }
+  out.push(ln);
+  if(out.length>max){
+    out=out.slice(0,max);var l=out[max-1];
+    while(l.length&&x.measureText(l+'…').width>w)l=l.slice(0,-1);
+    out[max-1]=l+'…';
+  }
+  return out;
+}
+function rrect(x,px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+function cardBlob(it){return new Promise(function(res,rej){
+  var im=new Image();
+  im.onerror=function(){rej(new Error('img'))};
+  im.onload=function(){try{
+    var W=1080,P=60,IW=W-P*2,HH=130;
+    var c=document.createElement('canvas');c.width=W;c.height=10;
+    var x=c.getContext('2d');
+    if(!x)throw new Error('ctx');
+    var sc=Math.min(IW/im.width,1000/im.height),pw=Math.round(im.width*sc),ph=Math.round(im.height*sc);
+    x.font='400 38px '+FONT;
+    var lines=it.memo?wrapText(x,it.memo,IW,6):[];
+    x.font='700 44px '+FONT;
+    var pillW=Math.ceil(x.measureText(it.cat).width)+60,pillH=76;
+    var photoTop=HH+50,pillY=photoTop+ph+70,dateY=pillY+pillH+45,end=dateY+30,sepY=0,memoY=0;
+    if(lines.length){sepY=dateY+45;memoY=sepY+55;end=memoY+(lines.length-1)*54+30}
+    var H=end+60;
+    c.height=H;x=c.getContext('2d');
+    x.fillStyle='#FFF8EC';x.fillRect(0,0,W,H);
+    x.fillStyle='#005A9C';x.fillRect(0,0,W,HH);
+    var fs=40;x.font='700 '+fs+'px '+FONT;
+    while(fs>20&&x.measureText('かたっぽてぶくろふしぎなかんばん').width>IW){fs-=2;x.font='700 '+fs+'px '+FONT}
+    x.fillStyle='#FFF8EC';x.textAlign='center';x.textBaseline='middle';
+    x.fillText('かたっぽてぶくろふしぎなかんばん',W/2,HH/2);
+    var px=Math.round((W-pw)/2);
+    x.fillStyle='#fff';x.fillRect(px-12,photoTop-12,pw+24,ph+24);
+    x.drawImage(im,px,photoTop,pw,ph);
+    x.lineWidth=4;x.strokeStyle='#005A9C';x.strokeRect(px-12,photoTop-12,pw+24,ph+24);
+    x.fillStyle='#005A9C';rrect(x,P,pillY,pillW,pillH,38);x.fill();
+    x.fillStyle='#FFF8EC';x.textAlign='left';x.font='700 44px '+FONT;x.fillText(it.cat,P+30,pillY+pillH/2);
+    x.fillStyle='#5b6770';x.font='400 34px '+FONT;x.fillText(fmt(it.ts),P,dateY);
+    if(lines.length){
+      x.fillStyle='#c9c2b3';x.fillRect(P,sepY,IW,3);
+      x.fillStyle='#1f2933';x.font='400 38px '+FONT;
+      lines.forEach(function(l,i){x.fillText(l,P,memoY+i*54)});
+    }
+    x.lineWidth=8;x.strokeStyle='#005A9C';x.strokeRect(4,4,W-8,H-8);
+    c.toBlob(function(b){b?res(b):rej(new Error('blob'))},'image/png');
+  }catch(e){rej(e)}};
+  im.src=it.photo;
+})}
+function saveBlob(b){
+  var u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download='collection-card.png';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  toast('✅ 画像を保存しました');
+}
+var busy=false;
+on('bShare','click',function(){
+  var btn=$('bShare');if(!cur||busy||!btn)return;
+  busy=true;btn.disabled=true;toast('カード画像を作成中…');
+  var fin=function(){busy=false;btn.disabled=false};
+  cardBlob(cur).then(function(b){
+    var f=null,ok=false;
+    try{f=new File([b],'collection-card.png',{type:'image/png'});ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){ok=false}
+    if(ok){
+      return navigator.share({files:[f],title:'かたっぽてぶくろふしぎなかんばん',text:'まちの「気になる」をコレクション'})
+        .then(function(){toast('共有しました')})
+        .catch(function(){saveBlob(b)});
+    }
+    saveBlob(b);
+  }).catch(function(){toast('⚠ 画像を作成できませんでした')}).then(fin,fin);
+});
 
 /* ---- パスコード ---- */
 var pad={m:'',b:'',f:''};
